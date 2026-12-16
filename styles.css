@@ -1,0 +1,106 @@
+/* Layout for the toolbox homepage. Color, type, and the page glow live in theme.css. */
+
+.hero {
+  padding-top: clamp(2.75rem, 7vw, 4.75rem);
+}
+
+.hero h1 {
+  max-width: 16em;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.tool h2 {
+  font-size: var(--text-lg);
+}
+
+.tool p {
+  flex: 1;
+  color: var(--color-ink);
+}
+
+.tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.tool-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.tool-links a:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+  color: var(--color-ink);
+}
+
+.tool-links a.primary {
+  background: var(--color-accent);
+  border-color: transparent;
+  color: var(--color-on-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.tool-links a.primary:hover {
+  background: var(--color-accent-hover);
+  border-color: transparent;
+  color: var(--color-on-accent);
+}
+
+.site-footer-inner {
+  justify-content: flex-start;
+}
+
+@media (max-width: 960px) {
+  .tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool {
+    padding: var(--space-4);
+  }
+}
