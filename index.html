@@ -4,28 +4,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Free tools by NoHateNate</title>
-    <meta name="description" content="Free tools by NoHateNate: search screenshots, convert units, track habits, split bills, and time a focus session. Each one runs in the browser.">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#09080e" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Free tools by NoHateNate: Freefall, Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0B061D">
     <link rel="canonical" href="https://nohatenate.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NoHateNate">
     <meta property="og:title" content="Free tools by NoHateNate">
-    <meta property="og:description" content="Free tools by NoHateNate: search screenshots, convert units, track habits, split bills, and time a focus session. Each one runs in the browser.">
+    <meta property="og:description" content="Free tools by NoHateNate: Freefall, Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
     <meta property="og:url" content="https://nohatenate.github.io/">
     <meta property="og:image" content="https://nohatenate.github.io/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Free tools by NoHateNate on a near-black background with a purple glow. The tools are Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
+    <meta property="og:image:alt" content="Free tools by NoHateNate on a near-black background with a magenta, orange, and yellow Freefall glow. The tools are Freefall, Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free tools by NoHateNate">
-    <meta name="twitter:description" content="Free tools by NoHateNate: search screenshots, convert units, track habits, split bills, and time a focus session. Each one runs in the browser.">
+    <meta name="twitter:description" content="Free tools by NoHateNate: Freefall, Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
     <meta name="twitter:image" content="https://nohatenate.github.io/og.png">
-    <meta name="twitter:image:alt" content="Free tools by NoHateNate on a near-black background with a purple glow. The tools are Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="twitter:image:alt" content="Free tools by NoHateNate on a near-black background with a magenta, orange, and yellow Freefall glow. The tools are Freefall, Screenshot Search, Unit Converter, Habit Streak Tracker, Bill Splitter, and Pomodoro Focus Timer.">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="theme.js"></script>
+    <link rel="preload" href="assets/hero-glow.png" as="image">
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -34,19 +35,34 @@
     <header class="site-header">
       <div class="site-header-inner">
         <a class="brand" href="#page-title">
-          <img src="favicon.svg" width="32" height="32" alt="">
+          <img src="apple-touch-icon.png" width="32" height="32" alt="">
           <span>NoHateNate</span>
         </a>
-        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme"></button>
       </div>
     </header>
 
     <main class="page" id="top">
-      <div class="hero">
-        <h1 id="page-title">Free tools by NoHateNate</h1>
-      </div>
+      <section class="hero" aria-labelledby="page-title">
+        <img class="hero-glow" src="assets/hero-glow.png" width="1920" height="553" alt="">
+        <div class="hero-copy">
+          <h1 id="page-title">Free tools by<br>NoHateNate</h1>
+        </div>
+      </section>
 
       <ul class="tools" id="tools">
+        <li class="tool-featured-item">
+          <article class="tool tool-featured" aria-labelledby="tool-freefall">
+            <img class="tool-banner" src="assets/freefall-banner.jpg" width="1280" height="420" alt="Freefall banner with a thermal magenta, orange, and yellow glow">
+            <div class="tool-body">
+              <h2 id="tool-freefall">Freefall</h2>
+              <p>Free, local-only voice agent that sees your screen and clicks and types for you. Windows.</p>
+              <div class="tool-links">
+                <a class="primary" href="https://github.com/NoHateNate/freefall" aria-label="Download Freefall from GitHub">Download</a>
+                <a href="https://github.com/NoHateNate/freefall" aria-label="GitHub: Freefall">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </li>
         <li>
           <article class="tool" aria-labelledby="tool-screenshot-search">
             <h2 id="tool-screenshot-search">Screenshot Search</h2>

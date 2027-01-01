@@ -1,11 +1,51 @@
-/* Layout for the toolbox homepage. Color, type, and the page glow live in theme.css. */
+/* Layout for the toolbox homepage. Color and type live in theme.css. */
 
 .hero {
-  padding-top: clamp(2.75rem, 7vw, 4.75rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(16rem, 38vw, 24rem);
+  margin: var(--space-5) 0 var(--space-2);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-indigo) 70%, var(--color-line));
+  border-radius: var(--radius-xl);
+  background: var(--color-bg);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 48%;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(11, 6, 29, 0.92) 0%, rgba(11, 6, 29, 0.72) 34%, rgba(11, 6, 29, 0.18) 62%, rgba(11, 6, 29, 0) 82%),
+    linear-gradient(180deg, rgba(11, 6, 29, 0.18) 0%, rgba(11, 6, 29, 0.08) 42%, rgba(11, 6, 29, 0.55) 100%);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 22em;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
 }
 
 .hero h1 {
-  max-width: 16em;
+  max-width: 12em;
+  color: var(--color-ink);
+  text-shadow: 0 1px 18px rgba(11, 6, 29, 0.85);
 }
 
 .tools {
@@ -15,6 +55,10 @@
   margin: var(--space-6) 0 var(--space-8);
   padding: 0;
   list-style: none;
+}
+
+.tool-featured-item {
+  grid-column: 1 / -1;
 }
 
 .tool {
@@ -27,6 +71,32 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
+}
+
+.tool-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--color-orange) 42%, var(--color-line));
+}
+
+.tool-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 420;
+  object-fit: cover;
+  object-position: left center;
+  background: var(--color-bg);
+}
+
+.tool-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
 }
 
 .tool h2 {
@@ -51,9 +121,9 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-line);
+  border: 1px solid color-mix(in srgb, var(--color-crimson) 55%, var(--color-line));
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   color: var(--color-ink);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -68,8 +138,9 @@
 }
 
 .tool-links a:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+  border-color: var(--color-secondary-hover);
   color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-violet) 35%, var(--color-surface-2));
 }
 
 .tool-links a.primary {
@@ -85,22 +156,61 @@
   color: var(--color-on-accent);
 }
 
-.site-footer-inner {
-  justify-content: flex-start;
-}
-
 @media (max-width: 960px) {
   .tools {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .tool-featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 961px) {
+  .tool-banner {
+    height: 100%;
+    min-height: 14rem;
+    aspect-ratio: auto;
+  }
 }
 
 @media (max-width: 640px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    margin-top: var(--space-4);
+  }
+
+  .hero-glow {
+    position: relative;
+    inset: auto;
+    height: 11.5rem;
+    object-fit: cover;
+    object-position: 70% 45%;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero-copy {
+    max-width: none;
+    padding: var(--space-5) var(--space-4) var(--space-5);
+    background: var(--color-bg);
+  }
+
+  .hero h1 {
+    text-shadow: none;
+  }
+
   .tools {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tool {
+  .tool:not(.tool-featured),
+  .tool-body {
     padding: var(--space-4);
   }
 }
